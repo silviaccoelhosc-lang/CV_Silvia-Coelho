@@ -1,0 +1,99 @@
+{
+  "name": "Sílvia Coelho",
+  "headline": "Responsável de Compras & Supply Chain",
+  "heroKickerArea": "Procurement & Supply Chain",
+  "heroSubtitle": "Responsável de Compras, Procurement & Negociação Estratégica",
+  "heroSummary": "Mais de 10 anos de experiência consolidada na indústria do mobiliário, logística e gestão administrativa. Especializada na negociação com fornecedores estratégicos, otimização de custos, gestão de stocks de matérias-primas e melhoria contínua de processos.",
+  "photoUrl": "/assets/silvia-coelho.jpg",
+  "photoAlt": "Retrato profissional de Sílvia Coelho",
+  "currentRoleOverlayPeriod": "fevereiro 2020 – Presente",
+  "currentRoleOverlayTitle": "Responsável de Compras · Antarte",
+  "cvDownloadUrl": "/assets/aistudio/CV_Silvia_Coelho_06a66644.pdf",
+  "specialties": [
+    "Responsável de Compras",
+    "Procurement",
+    "Supply Chain",
+    "Negociação Estratégica"
+  ],
+  "marqueeItems": [
+    "Compras Estratégicas",
+    "Negociação com Fornecedores",
+    "Supply Chain",
+    "Gestão de Stocks",
+    "Controlo de Custos",
+    "Indústria do Mobiliário",
+    "Planeamento de Serralharia",
+    "ERP PHC · Primavera · Sage"
+  ],
+  "keyFacts": [
+    {
+      "value": "+10 Anos",
+      "label": "Experiência Consolidada",
+      "detail": "Compras, Logística e Gestão Administrativa"
+    },
+    {
+      "value": "6 Funções",
+      "label": "Percurso Multissetorial",
+      "detail": "Mobiliário, Construção, Automóvel e Eletrónica"
+    },
+    {
+      "value": "PHC · Primavera · Sage",
+      "label": "Sistemas ERP",
+      "detail": "Codificação normalizada e controlo de stocks"
+    },
+    {
+      "value": "PT · EN · ES",
+      "label": "Comunicação Multilingue",
+      "detail": "Português nativo, Inglês e Espanhol intermédios"
+    }
+  ],
+  "aboutTitle": "Rigor operacional aliado à negociação estratégica.",
+  "bioParagraphs": [
+    "Profissional com mais de 10 anos de experiência nas áreas de Compras, Logística e Gestão Administrativa, com um percurso consolidado na indústria do mobiliário. Ao longo da minha carreira desenvolvi competências na negociação com fornecedores, gestão de compras, controlo de custos, gestão de stocks e melhoria de processos, contribuindo para a otimização de custos, eficiência operacional e melhoria contínua dos processos.",
+    "Sou uma profissional organizada, responsável e orientada para a resolução de problemas, que valoriza o trabalho em equipa e a melhoria contínua. Procuro integrar uma organização onde possa aplicar a minha experiência, contribuir para a otimização dos processos de compras e continuar a crescer profissionalmente."
+  ],
+  "pillars": [
+    {
+      "title": "Visão Estratégica de Compras",
+      "text": "Negociação comercial, seleção de fornecedores alternativos e planeamento contínuo de abastecimento."
+    },
+    {
+      "title": "Controlo de Custos e Stocks",
+      "text": "Monitorização rigorosa dos custos de aquisição e prevenção proativa de ruturas na produção."
+    },
+    {
+      "title": "Organização & Melhoria Contínua",
+      "text": "Normalização de processos, rastreabilidade em ERP e articulação eficaz entre equipas."
+    }
+  ],
+  "achievementHighlights": [
+    {
+      "id": "reducao-custos",
+      "index": "01",
+      "title": "Redução de Custos & Novos Fornecedores",
+      "company": "Antarte",
+      "description": "Redução de custos através da negociação e desenvolvimento de novos fornecedores, melhorando simultaneamente a qualidade dos materiais e o cumprimento dos prazos de entrega."
+    },
+    {
+      "id": "codificacao-erp",
+      "index": "02",
+      "title": "Codificação Normalizada no ERP PHC",
+      "company": "Antarte",
+      "description": "Implementação de um sistema normalizado de codificação de matérias-primas no ERP PHC, melhorando a pesquisa, rastreabilidade e gestão de stocks."
+    },
+    {
+      "id": "coordenacao-serralharia",
+      "index": "03",
+      "title": "Coordenação Operacional da Serralharia",
+      "company": "Antarte",
+      "description": "Assunção da coordenação operacional da serralharia, assegurando o planeamento da produção, o abastecimento de matérias-primas e o acompanhamento dos prazos de entrega."
+    },
+    {
+      "id": "continuidade-producao",
+      "index": "04",
+      "title": "Continuidade da Produção & Gestão Proativa",
+      "company": "Antarte",
+      "description": "Garantia da continuidade da produção através da identificação de fornecedores alternativos e de uma gestão proativa de stocks, minimizando ruturas de abastecimento."
+    }
+  ]
+}

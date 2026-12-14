@@ -1,0 +1,80 @@
+{
+  "sectionTitle": "Domínio técnico em ERP e competências transversais de liderança.",
+  "erp": [
+    {
+      "name": "PHC",
+      "context": "Codificação normalizada de matérias-primas, pesquisa, rastreabilidade e gestão de stocks."
+    },
+    {
+      "name": "Primavera",
+      "context": "Gestão administrativa, compras, encomendas e validação documental."
+    },
+    {
+      "name": "Sage",
+      "context": "Controlo operacional, registos comerciais e gestão de processos."
+    }
+  ],
+  "office": [
+    {
+      "name": "Microsoft Excel",
+      "context": "Análise de custos, planeamento de necessidades de compra e controlo de stocks."
+    },
+    {
+      "name": "Microsoft Word",
+      "context": "Documentação comercial, cadernos de encargos e comunicações formais."
+    },
+    {
+      "name": "Microsoft PowerPoint",
+      "context": "Apresentação de propostas, análises de fornecedores e relatórios operacionais."
+    }
+  ],
+  "softSkills": [
+    {
+      "index": "01",
+      "name": "Resolução de Problemas",
+      "note": "Atuação rápida perante ruturas de abastecimento e imprevistos de produção."
+    },
+    {
+      "index": "02",
+      "name": "Organização",
+      "note": "Estruturação documental, rastreabilidade de materiais e rigor administrativo."
+    },
+    {
+      "index": "03",
+      "name": "Pensamento Analítico",
+      "note": "Monitorização de custos de aquisição, análise de orçamentos e previsão de stocks."
+    },
+    {
+      "index": "04",
+      "name": "Gestão de Prioridades",
+      "note": "Planeamento de produção e cumprimento de prazos de entrega ao cliente final."
+    },
+    {
+      "index": "05",
+      "name": "Comunicação",
+      "note": "Negociação com fornecedores e articulação entre produção, equipas e clientes."
+    },
+    {
+      "index": "06",
+      "name": "Melhoria Contínua",
+      "note": "Otimização permanente de processos de compras, codificação e fluxos operacionais."
+    }
+  ],
+  "languages": [
+    {
+      "name": "Português",
+      "level": "Nativo",
+      "note": "Domínio pleno oral e escrito para negociação e gestão documental."
+    },
+    {
+      "name": "Inglês",
+      "level": "Intermédio",
+      "note": "Comunicação técnica e comercial com fornecedores e parceiros."
+    },
+    {
+      "name": "Espanhol",
+      "level": "Intermédio",
+      "note": "Reforçado por formação certificada de 100h em Comunicação Administrativa e Conversação (CFPIMM)."
+    }
+  ]
+}

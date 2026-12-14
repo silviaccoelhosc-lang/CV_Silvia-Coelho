@@ -1,0 +1,38 @@
+{
+  "sectionTitle": "Formação académica, técnica e complementar.",
+  "sectionDescription": "Atualização contínua nas áreas de Gestão Administrativa, Recursos Humanos, Contabilidade e comunicação empresarial.",
+  "items": [
+    {
+      "id": "iplnt-2025",
+      "title": "Curso Técnico de RH e Gestão Administrativa",
+      "institution": "IPLNT",
+      "period": "2025",
+      "kind": "Formação Académica e Técnica",
+      "highlight": "Classificação Final: 18/20"
+    },
+    {
+      "id": "cfpimm-2018-2020",
+      "title": "Formação Modular Certificada em Gestão, RH e Contabilidade",
+      "institution": "CFPIMM",
+      "period": "2018–2020",
+      "kind": "Formação Académica e Técnica",
+      "highlight": ""
+    },
+    {
+      "id": "cfpimm-espanhol",
+      "title": "Língua Espanhola (Comunicação Administrativa e Conversação)",
+      "institution": "CFPIMM",
+      "period": "100h",
+      "kind": "Formação Complementar",
+      "highlight": ""
+    },
+    {
+      "id": "daniel-faria-2012",
+      "title": "Curso Científico-Humanístico de Línguas e Humanidades",
+      "institution": "Escola Secundária Daniel Faria",
+      "period": "2012",
+      "kind": "Formação Académica e Técnica",
+      "highlight": ""
+    }
+  ]
+}

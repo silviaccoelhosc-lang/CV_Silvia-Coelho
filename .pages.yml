@@ -1,0 +1,378 @@
+media:
+  input: public/assets
+  output: /assets
+  categories: [image, document]
+
+content:
+  - name: profile
+    label: Perfil, Apresentação e Imagens
+    type: file
+    path: src/content/profile.json
+    format: json
+    fields:
+      - name: name
+        label: Nome completo
+        type: string
+        required: true
+      - name: headline
+        label: Título profissional
+        type: string
+        required: true
+      - name: heroKickerArea
+        label: Área de especialidade (Hero)
+        type: string
+      - name: heroSubtitle
+        label: Subtítulo principal (Hero)
+        type: string
+        required: true
+      - name: heroSummary
+        label: Resumo de apresentação (Hero)
+        type: text
+        required: true
+      - name: photoUrl
+        label: Fotografia de perfil
+        type: image
+        required: true
+      - name: photoAlt
+        label: Texto alternativo da fotografia
+        type: string
+      - name: currentRoleOverlayPeriod
+        label: Período na legenda da foto
+        type: string
+      - name: currentRoleOverlayTitle
+        label: Cargo na legenda da foto
+        type: string
+      - name: cvDownloadUrl
+        label: Ficheiro CV (PDF)
+        type: file
+        options:
+          extensions: [pdf]
+      - name: specialties
+        label: Especialidades
+        type: string
+        list: true
+      - name: marqueeItems
+        label: Faixa de palavras-chave
+        type: string
+        list: true
+      - name: keyFacts
+        label: Indicadores principais (4 cartões)
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Valor / Destaque
+            type: string
+            required: true
+          - name: label
+            label: Rótulo
+            type: string
+            required: true
+          - name: detail
+            label: Detalhe
+            type: string
+      - name: aboutTitle
+        label: Título da secção Sobre mim
+        type: string
+        required: true
+      - name: bioParagraphs
+        label: Parágrafos do perfil profissional
+        type: text
+        list: true
+      - name: pillars
+        label: Pilares de atuação
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Título do pilar
+            type: string
+            required: true
+          - name: text
+            label: Descrição
+            type: text
+            required: true
+      - name: achievementHighlights
+        label: Principais conquistas em destaque
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador
+            type: string
+            required: true
+          - name: index
+            label: Número (ex. 01)
+            type: string
+          - name: title
+            label: Título da conquista
+            type: string
+            required: true
+          - name: company
+            label: Empresa
+            type: string
+          - name: description
+            label: Descrição
+            type: text
+            required: true
+
+  - name: experience
+    label: Experiência Profissional
+    type: file
+    path: src/content/experience.json
+    format: json
+    fields:
+      - name: sectionTitle
+        label: Título da secção
+        type: string
+        required: true
+      - name: items
+        label: Funções desempenhadas
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador único
+            type: string
+            required: true
+          - name: role
+            label: Cargo
+            type: string
+            required: true
+          - name: department
+            label: Departamento (opcional)
+            type: string
+          - name: company
+            label: Empresa
+            type: string
+            required: true
+          - name: period
+            label: Período
+            type: string
+            required: true
+          - name: sector
+            label: Setor
+            type: string
+          - name: category
+            label: Área para filtro
+            type: select
+            required: true
+            options:
+              values:
+                - value: compras
+                  label: Compras & Procurement
+                - value: logistica
+                  label: Logística
+                - value: administracao
+                  label: Gestão Administrativa
+          - name: featured
+            label: Destacar função atual
+            type: boolean
+          - name: summary
+            label: Resumo da função
+            type: text
+            required: true
+          - name: responsibilities
+            label: Responsabilidades
+            type: string
+            list: true
+          - name: achievements
+            label: Principais conquistas (opcional)
+            type: string
+            list: true
+
+  - name: education
+    label: Formação Académica e Técnica
+    type: file
+    path: src/content/education.json
+    format: json
+    fields:
+      - name: sectionTitle
+        label: Título da secção
+        type: string
+        required: true
+      - name: sectionDescription
+        label: Descrição da secção
+        type: text
+      - name: items
+        label: Cursos e formações
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador único
+            type: string
+            required: true
+          - name: title
+            label: Nome do curso / formação
+            type: string
+            required: true
+          - name: institution
+            label: Instituição
+            type: string
+            required: true
+          - name: period
+            label: Ano ou duração
+            type: string
+            required: true
+          - name: kind
+            label: Tipo de formação
+            type: select
+            required: true
+            options:
+              values:
+                - value: Formação Académica e Técnica
+                  label: Formação Académica e Técnica
+                - value: Formação Complementar
+                  label: Formação Complementar
+          - name: highlight
+            label: Nota ou classificação (opcional)
+            type: string
+
+  - name: skills
+    label: Competências e Idiomas
+    type: file
+    path: src/content/skills.json
+    format: json
+    fields:
+      - name: sectionTitle
+        label: Título da secção
+        type: string
+        required: true
+      - name: erp
+        label: Sistemas ERP
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Sistema
+            type: string
+            required: true
+          - name: context
+            label: Contexto de utilização
+            type: text
+            required: true
+      - name: office
+        label: Microsoft Office
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Ferramenta
+            type: string
+            required: true
+          - name: context
+            label: Contexto de utilização
+            type: text
+            required: true
+      - name: softSkills
+        label: Competências pessoais
+        type: object
+        list: true
+        fields:
+          - name: index
+            label: Número (ex. 01)
+            type: string
+          - name: name
+            label: Competência
+            type: string
+            required: true
+          - name: note
+            label: Descrição
+            type: text
+            required: true
+      - name: languages
+        label: Idiomas
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Idioma
+            type: string
+            required: true
+          - name: level
+            label: Nível
+            type: string
+            required: true
+          - name: note
+            label: Observação
+            type: text
+
+  - name: projects
+    label: Projetos (Opcional)
+    type: file
+    path: src/content/projects.json
+    format: json
+    fields:
+      - name: sectionTitle
+        label: Título da secção
+        type: string
+      - name: sectionDescription
+        label: Descrição da secção
+        type: text
+      - name: items
+        label: Lista de projetos
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador único
+            type: string
+            required: true
+          - name: title
+            label: Título do projeto
+            type: string
+            required: true
+          - name: company
+            label: Empresa / Contexto
+            type: string
+          - name: period
+            label: Período
+            type: string
+          - name: description
+            label: Descrição
+            type: text
+            required: true
+          - name: image
+            label: Imagem do projeto (opcional)
+            type: image
+          - name: link
+            label: Ligação externa (opcional)
+            type: string
+
+  - name: contacts
+    label: Contactos
+    type: file
+    path: src/content/contacts.json
+    format: json
+    fields:
+      - name: location
+        label: Localização
+        type: string
+        required: true
+      - name: phoneRaw
+        label: Telefone (apenas dígitos)
+        type: string
+        required: true
+      - name: phoneDisplay
+        label: Telefone formatado
+        type: string
+        required: true
+      - name: email
+        label: Endereço de email
+        type: string
+        required: true
+      - name: heading
+        label: Título da secção de contactos
+        type: string
+        required: true
+      - name: description
+        label: Texto de apresentação de contacto
+        type: text
+        required: true
+      - name: formTitle
+        label: Título do formulário de mensagem
+        type: string
+      - name: formSubtitle
+        label: Subtítulo do formulário de mensagem
+        type: string

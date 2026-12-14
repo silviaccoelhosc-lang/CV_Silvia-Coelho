@@ -1,0 +1,114 @@
+{
+  "sectionTitle": "Percurso consolidado entre compras, produção e logística.",
+  "items": [
+    {
+      "id": "antarte",
+      "role": "Responsável de Compras",
+      "department": "",
+      "company": "Antarte",
+      "period": "fevereiro 2020 – Presente",
+      "sector": "Indústria do Mobiliário & Serralharia",
+      "category": "compras",
+      "featured": true,
+      "summary": "Gestão integral do processo de compras, desenvolvimento de fornecedores estratégicos nacionais, gestão de stocks de matérias-primas e coordenação do planeamento da produção da serralharia.",
+      "responsibilities": [
+        "Gestão integral do processo de compras e abastecimento para as áreas de produção de mobiliário e serralharia.",
+        "Gestão e desenvolvimento de fornecedores estratégicos nacionais. Negociação de preços, prazos e condições comerciais.",
+        "Planeamento das necessidades de compra e previsão de abastecimento.",
+        "Gestão de stocks de matérias-primas para a produção de mobiliário e serralharia.",
+        "Aquisição de matérias-primas, materiais de acabamento, consumíveis e produtos de embalagem.",
+        "Planeamento da produção da serralharia, assegurando o cumprimento dos prazos de entrega aos clientes.",
+        "Monitorização dos custos de aquisição e produção, contribuindo para a otimização de recursos."
+      ],
+      "achievements": [
+        "Redução de custos através da negociação e desenvolvimento de novos fornecedores, melhorando simultaneamente a qualidade dos materiais e o cumprimento dos prazos de entrega.",
+        "Implementação de um sistema normalizado de codificação de matérias-primas no ERP PHC, melhorando a pesquisa, rastreabilidade e gestão de stocks.",
+        "Assunção da coordenação operacional da serralharia, tornando-me responsável pelo planeamento da produção, abastecimento de matérias-primas e acompanhamento dos prazos de entrega.",
+        "Garantia da continuidade da produção através da identificação de fornecedores alternativos e de uma gestão proativa de stocks, minimizando ruturas de abastecimento."
+      ]
+    },
+    {
+      "id": "adc-moveis",
+      "role": "Administrativa",
+      "department": "",
+      "company": "ADC – Móveis Estofos, S.A.",
+      "period": "junho 2019 – fevereiro 2020",
+      "sector": "Indústria do Mobiliário",
+      "category": "compras",
+      "featured": false,
+      "summary": "Apoio ao departamento de Compras, assegurando pedidos de compra, receção de mercadorias, gestão de stocks, contacto com fornecedores, análise de custos e validação de faturas.",
+      "responsibilities": [
+        "Emissão e acompanhamento de pedidos de compra e receção de mercadorias.",
+        "Gestão de stocks e contacto direto com fornecedores.",
+        "Análise de custos e validação de faturas."
+      ],
+      "achievements": []
+    },
+    {
+      "id": "trado",
+      "role": "Administrativa",
+      "department": "",
+      "company": "Trado – Construção e Obras Públicas, Lda.",
+      "period": "março 2019 – junho 2019",
+      "sector": "Construção e Obras Públicas",
+      "category": "administracao",
+      "featured": false,
+      "summary": "Gestão administrativa, controlo financeiro de obras, organização documental e apoio aos processos administrativos de Recursos Humanos.",
+      "responsibilities": [
+        "Gestão administrativa geral e organização documental.",
+        "Controlo financeiro de obras.",
+        "Apoio aos processos administrativos de Recursos Humanos."
+      ],
+      "achievements": []
+    },
+    {
+      "id": "interdesign",
+      "role": "Administrativa",
+      "department": "Departamento de Compras",
+      "company": "Interdesign",
+      "period": "abr 2015 – nov 2016 | nov 2017 – mar 2019",
+      "sector": "Mobiliário & Decoração",
+      "category": "compras",
+      "featured": false,
+      "summary": "Apoio ao departamento de Compras na análise de orçamentos, negociação e emissão de encomendas, com coordenação operacional de projetos de mobiliário e decoração \"chave na mão\".",
+      "responsibilities": [
+        "Análise de orçamentos, negociação com fornecedores, emissão de encomendas e acompanhamento de prazos de entrega.",
+        "Coordenação de projetos de mobiliário e decoração \"chave na mão\".",
+        "Articulação entre fornecedores, produção e equipa de montagem, garantindo a disponibilidade de todos os materiais para a entrega final ao cliente."
+      ],
+      "achievements": []
+    },
+    {
+      "id": "jap-automotive",
+      "role": "Administrativa",
+      "department": "Departamento de Veículos Usados",
+      "company": "JAP Automotive",
+      "period": "abril 2017 – novembro 2017",
+      "sector": "Setor Automóvel",
+      "category": "administracao",
+      "featured": false,
+      "summary": "Gestão administrativa do processo de comercialização de viaturas usadas, assegurando a conformidade documental, registo em sistema e acompanhamento dos processos de matrícula, IPO e custos de preparação.",
+      "responsibilities": [
+        "Conformidade documental e registo em sistema de comercialização de viaturas usadas.",
+        "Acompanhamento de processos de matrícula, IPO e custos de preparação."
+      ],
+      "achievements": []
+    },
+    {
+      "id": "tamet",
+      "role": "Assistente de Logística",
+      "department": "",
+      "company": "Tamet Eletrónica e Comunicações, S.A.",
+      "period": "outubro 2012 – abril 2015",
+      "sector": "Eletrónica e Comunicações",
+      "category": "logistica",
+      "featured": false,
+      "summary": "Primeira experiência profissional na área da logística, assegurando a receção, teste e expedição de equipamentos eletrónicos, gestão de garantias e contacto com clientes e fornecedores.",
+      "responsibilities": [
+        "Receção, teste e expedição de equipamentos eletrónicos.",
+        "Gestão de garantias e contacto direto com clientes e fornecedores."
+      ],
+      "achievements": []
+    }
+  ]
+}
