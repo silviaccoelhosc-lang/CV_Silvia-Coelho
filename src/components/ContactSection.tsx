@@ -1,9 +1,13 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Copy, Download, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { contacts, profile } from '../data/portfolioData';
+import { Check, Copy, Download, Eye, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { contacts, downloadCvPdf, profile } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 
-export function ContactSection() {
+interface ContactSectionProps {
+  onOpenCvPreview: () => void;
+}
+
+export function ContactSection({ onOpenCvPreview }: ContactSectionProps) {
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const [senderName, setSenderName] = useState('');
   const [subject, setSubject] = useState('');
@@ -44,7 +48,7 @@ export function ContactSection() {
   };
 
   return (
-    <footer id="contactos" className="bg-[#121417] text-white">
+    <footer id="contactos" className="bg-[#12161F] text-white">
       <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left column: Direct contact channels */}
@@ -87,7 +91,7 @@ export function ContactSection() {
                   >
                     {copiedField === 'email' ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#60A5FA]" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-[#5EEAD4]" aria-hidden="true" />
                         <span>Copiado</span>
                       </>
                     ) : (
@@ -120,7 +124,7 @@ export function ContactSection() {
                   >
                     {copiedField === 'phone' ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#60A5FA]" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-[#5EEAD4]" aria-hidden="true" />
                         <span>Copiado</span>
                       </>
                     ) : (
@@ -143,15 +147,28 @@ export function ContactSection() {
               </div>
 
               {profile.cvDownloadUrl && (
-                <div className="mt-8">
+                <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href={profile.cvDownloadUrl}
                     download="CV_Silvia_Coelho.pdf"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#111214] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E2E2DE]"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      void downloadCvPdf(profile.cvDownloadUrl);
+                    }}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#111214] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#ECF2FC]"
                   >
                     <Download className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
                     <span>Descarregar CV Completo (PDF)</span>
                   </a>
+
+                  <button
+                    type="button"
+                    onClick={onOpenCvPreview}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-white/50 hover:bg-white/10"
+                  >
+                    <Eye className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
+                    <span>Visualizar CV</span>
+                  </button>
                 </div>
               )}
             </Reveal>

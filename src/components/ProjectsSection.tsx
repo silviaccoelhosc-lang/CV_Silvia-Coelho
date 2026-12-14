@@ -8,7 +8,7 @@ export function ProjectsSection() {
   }
 
   return (
-    <section id="projetos" className="border-t border-[#E2E2DE] bg-[#F7F7F5] py-20 lg:py-28">
+    <section id="projetos" className="border-t border-[#DCE3EE] bg-[#F6F8FB] py-20 lg:py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <Reveal>
           <p className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums">
@@ -30,9 +30,9 @@ export function ProjectsSection() {
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {projectsContent.items.map((project, idx) => (
             <Reveal key={project.id} delay={0.05 * idx}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E2E2DE] bg-white transition-colors duration-200 hover:border-[#C5C5BE]">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE3EE] bg-white transition-colors duration-200 hover:border-[#B6C7E6]">
                 {project.image && (
-                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#E2E2DE] bg-[#EAEAE5]">
+                  <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#DCE3EE] bg-[#E8EEF6]">
                     <img
                       src={project.image}
                       alt={project.title}

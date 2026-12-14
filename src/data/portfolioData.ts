@@ -1,3 +1,4 @@
+import bundledCvPdf from '../assets/CV_Silvia_Coelho.pdf';
 import contactsJson from '../content/contacts.json';
 import educationJson from '../content/education.json';
 import experienceJson from '../content/experience.json';
@@ -96,6 +97,56 @@ export function normalizePublicAssetPath(path: string | undefined): string {
   return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
 }
 
+async function fetchValidPdfBlob(url: string): Promise<Blob | null> {
+  if (!url) return null;
+  try {
+    const response = await fetch(url, { cache: 'no-cache' });
+    if (!response.ok) return null;
+    const buffer = await response.arrayBuffer();
+    if (buffer.byteLength < 5) return null;
+    const header = new TextDecoder().decode(buffer.slice(0, 5));
+    if (header !== '%PDF-') return null;
+    return new Blob([buffer], { type: 'application/pdf' });
+  } catch {
+    return null;
+  }
+}
+
+export async function downloadCvPdf(
+  preferredUrl?: string,
+  filename = 'CV_Silvia_Coelho.pdf',
+): Promise<void> {
+  const candidates = Array.from(
+    new Set([preferredUrl, bundledCvPdf].filter((u): u is string => Boolean(u))),
+  );
+
+  for (const candidate of candidates) {
+    const pdfBlob = await fetchValidPdfBlob(candidate);
+    if (pdfBlob) {
+      const objectUrl = URL.createObjectURL(pdfBlob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 10000);
+      return;
+    }
+  }
+
+  // Last-resort direct link trigger
+  const fallbackTarget = preferredUrl || bundledCvPdf;
+  if (fallbackTarget) {
+    const link = document.createElement('a');
+    link.href = fallbackTarget;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+}
+
 export const contacts = contactsJson;
 
 export const profile = {
@@ -105,7 +156,7 @@ export const profile = {
   phoneDisplay: contactsJson.phoneDisplay,
   email: contactsJson.email,
   photoUrl: normalizePublicAssetPath(profileJson.photoUrl),
-  cvDownloadUrl: normalizePublicAssetPath(profileJson.cvDownloadUrl),
+  cvDownloadUrl: normalizePublicAssetPath(profileJson.cvDownloadUrl) || bundledCvPdf,
   keyFacts: profileJson.keyFacts as KeyFact[],
   pillars: profileJson.pillars as PillarItem[],
   achievementHighlights: profileJson.achievementHighlights as AchievementHighlight[],

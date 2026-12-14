@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Briefcase, ChevronDown, ChevronUp } from 'lucide-react';
+import { Briefcase, ChevronDown, ChevronUp, ChevronsUpDown } from 'lucide-react';
 import {
   experienceContent,
   experiences,
@@ -26,14 +26,32 @@ export function ExperienceSection() {
       ? experiences
       : experiences.filter((item) => item.category === activeFilter);
 
+  const countForCategory = (cat: ExperienceCategory) =>
+    cat === 'todas'
+      ? experiences.length
+      : experiences.filter((item) => item.category === cat).length;
+
+  const allExpanded =
+    filteredExperiences.length > 0 &&
+    filteredExperiences.every((item) => Boolean(expandedIds[item.id]));
+
   const toggleExpand = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleAll = () => {
+    const nextState = !allExpanded;
+    const updated: Record<string, boolean> = { ...expandedIds };
+    for (const item of filteredExperiences) {
+      updated[item.id] = nextState;
+    }
+    setExpandedIds(updated);
   };
 
   return (
     <section
       id="experiencia"
-      className="border-t border-[#E2E2DE] bg-white py-20 lg:py-28"
+      className="border-t border-[#DCE3EE] bg-white py-20 lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <Reveal>
@@ -50,30 +68,42 @@ export function ExperienceSection() {
               </h2>
             </div>
 
-            {/* Interactive filter controls */}
-            <div
-              role="group"
-              aria-label="Filtrar experiência por área"
-              className="flex flex-wrap items-center gap-1 rounded-xl border border-[#E2E2DE] bg-[#F7F7F5] p-1"
-            >
-              {filterOptions.map((option) => {
-                const isActive = activeFilter === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => setActiveFilter(option.id)}
-                    aria-pressed={isActive}
-                    className={`min-h-10 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-150 ${
-                      isActive
-                        ? 'bg-[#111214] text-white shadow-xs'
-                        : 'text-[#4A4D52] hover:bg-white/70 hover:text-[#111214]'
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
+            <div className="flex flex-wrap items-center gap-3">
+              {/* Interactive filter controls */}
+              <div
+                role="group"
+                aria-label="Filtrar experiência por área"
+                className="flex flex-wrap items-center gap-1 rounded-xl border border-[#DCE3EE] bg-[#F6F8FB] p-1"
+              >
+                {filterOptions.map((option) => {
+                  const isActive = activeFilter === option.id;
+                  const count = countForCategory(option.id);
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => setActiveFilter(option.id)}
+                      aria-pressed={isActive}
+                      className={`min-h-10 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-150 ${
+                        isActive
+                          ? 'bg-[#12161F] text-white shadow-xs'
+                          : 'text-[#4A4D52] hover:bg-white hover:text-[#111214]'
+                      }`}
+                    >
+                      {option.label} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleAll}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[#DCE3EE] bg-white px-3.5 py-2 text-xs font-semibold text-[#111214] whitespace-nowrap shrink-0 transition-colors hover:border-[#1D4ED8] hover:bg-[#ECF2FC] hover:text-[#1D4ED8]"
+              >
+                <ChevronsUpDown className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{allExpanded ? 'Recolher todas' : 'Expandir todas'}</span>
+              </button>
             </div>
           </div>
         </Reveal>
@@ -87,15 +117,15 @@ export function ExperienceSection() {
                 <article
                   className={`rounded-2xl border transition-colors duration-200 ${
                     item.featured
-                      ? 'border-[#D4D4CE] bg-[#F7F7F5]'
-                      : 'border-[#E2E2DE] bg-white hover:border-[#C5C5BE]'
+                      ? 'border-[#C8D7F2] bg-[#F3F7FE]'
+                      : 'border-[#DCE3EE] bg-white hover:border-[#B6C7E6]'
                   }`}
                 >
                   <div className="p-6 sm:p-8">
                     {/* Header metadata row (zero pills, clean typographic separators) */}
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#71757C]">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#64748B]">
                           <span className="inline-flex items-center gap-1.5 font-semibold text-[#1D4ED8]">
                             <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>{item.company}</span>
@@ -124,7 +154,11 @@ export function ExperienceSection() {
                           type="button"
                           onClick={() => toggleExpand(item.id)}
                           aria-expanded={isExpanded}
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-[#E2E2DE] bg-white px-3 py-1.5 text-xs font-semibold text-[#111214] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#111214]"
+                          className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                            isExpanded
+                              ? 'border-[#C8D7F2] bg-[#ECF2FC] text-[#1D4ED8]'
+                              : 'border-[#DCE3EE] bg-white text-[#111214] hover:border-[#1D4ED8] hover:text-[#1D4ED8]'
+                          }`}
                         >
                           <span>{isExpanded ? 'Recolher detalhes' : 'Ver funções'}</span>
                           {isExpanded ? (
@@ -141,7 +175,7 @@ export function ExperienceSection() {
                     </p>
 
                     {isExpanded && (
-                      <div className="mt-6 border-t border-[#E2E2DE] pt-6">
+                      <div className="mt-6 border-t border-[#DCE3EE] pt-6">
                         {item.achievements && item.achievements.length > 0 ? (
                           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                             <div className="lg:col-span-7">
@@ -153,7 +187,7 @@ export function ExperienceSection() {
                                   <li key={rIdx} className="flex items-start gap-3">
                                     <span
                                       aria-hidden="true"
-                                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#111214]"
+                                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8]"
                                     />
                                     <span>{resp}</span>
                                   </li>
@@ -161,14 +195,14 @@ export function ExperienceSection() {
                               </ul>
                             </div>
 
-                            <div className="lg:col-span-5 lg:border-l lg:border-[#E2E2DE] lg:pl-8">
-                              <h4 className="font-display text-sm font-semibold text-[#1D4ED8]">
+                            <div className="lg:col-span-5 lg:border-l lg:border-[#DCE3EE] lg:pl-8">
+                              <h4 className="font-display text-sm font-semibold text-[#0F766E]">
                                 Principais Conquistas
                               </h4>
                               <ul className="mt-3 space-y-3 text-sm leading-relaxed text-[#27292E]">
                                 {item.achievements.map((ach, aIdx) => (
                                   <li key={aIdx} className="flex items-start gap-3">
-                                    <span className="font-mono text-xs font-medium text-[#1D4ED8] tabular-nums pt-0.5">
+                                    <span className="font-mono text-xs font-medium text-[#0F766E] tabular-nums pt-0.5">
                                       0{aIdx + 1}
                                     </span>
                                     <span>{ach}</span>
@@ -187,7 +221,7 @@ export function ExperienceSection() {
                                 <li key={rIdx} className="flex items-start gap-3">
                                   <span
                                     aria-hidden="true"
-                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8]"
+                                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0F766E]"
                                   />
                                   <span>{resp}</span>
                                 </li>
